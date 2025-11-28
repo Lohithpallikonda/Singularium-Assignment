@@ -5,45 +5,72 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Task Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <div class="container">
+    <div class="glass-container">
         <header>
-            <h1>Smart Task Analyzer</h1>
-            <p>Prioritize your work with intelligence.</p>
+            <div class="logo-area">
+                <div class="logo-icon">⚡</div>
+                <h1>Smart Task Analyzer</h1>
+            </div>
+            <p>AI-Powered Prioritization for Peak Productivity</p>
         </header>
 
         <main>
-            <div class="input-section">
-                <h2>Input Tasks</h2>
-                <p>Paste your JSON task list below:</p>
-                <textarea id="taskInput" placeholder='[
+            <div class="panel input-panel">
+                <div class="panel-header">
+                    <h2>Input Tasks</h2>
+                    <span class="badge">JSON Format</span>
+                </div>
+                <div class="textarea-wrapper">
+                    <textarea id="taskInput" placeholder='[
     {
-        "title": "Complete Assignment",
-        "due_date": "2023-10-30",
-        "importance": 10,
-        "estimated_hours": 4,
+        "title": "Launch Marketing Campaign",
+        "due_date": "2025-12-01",
+        "importance": 9,
+        "estimated_hours": 12,
         "dependencies": []
     }
 ]'></textarea>
+                </div>
+
                 <div class="controls">
-                    <label for="sortStrategy">Sorting Strategy:</label>
-                    <select id="sortStrategy">
-                        <option value="default">Smart Score (Default)</option>
-                        <option value="date">Due Date</option>
-                        <option value="importance">Importance</option>
-                    </select>
-                    <button id="analyzeBtn">Analyze Tasks</button>
-                    <button id="suggestBtn" class="secondary">Get Suggestions</button>
+                    <div class="control-group">
+                        <label for="sortStrategy">Strategy</label>
+                        <div class="select-wrapper">
+                            <select id="sortStrategy">
+                                <option value="default">Smart Score (AI)</option>
+                                <option value="date">Deadline Driven</option>
+                                <option value="importance">Impact First</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button id="analyzeBtn" class="btn primary">
+                            <span class="btn-text">Analyze Tasks</span>
+                        </button>
+                        <button id="suggestBtn" class="btn secondary">
+                            <span class="btn-text">Quick Wins</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <div class="results-section">
-                <h2>Prioritized List</h2>
-                <div id="resultsContainer">
-                    <p class="placeholder">Results will appear here...</p>
+            <div class="panel results-panel">
+                <div class="panel-header">
+                    <h2>Analysis Results</h2>
+                </div>
+                <div id="resultsContainer" class="results-scroll-area">
+                    <div class="empty-state">
+                        <div class="empty-icon">📊</div>
+                        <p>Ready to analyze your workload.</p>
+                        <small>Paste your tasks on the left to begin.</small>
+                    </div>
                 </div>
             </div>
         </main>

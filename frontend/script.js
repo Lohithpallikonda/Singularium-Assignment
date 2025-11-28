@@ -4,6 +4,12 @@ document.getElementById('suggestBtn').addEventListener('click', getSuggestions);
 async function analyzeTasks() {
     const input = document.getElementById('taskInput').value;
     const resultsContainer = document.getElementById('resultsContainer');
+    const btn = document.getElementById('analyzeBtn');
+
+    // Loading State
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<span class="btn-text">Analyzing...</span>';
+    btn.style.opacity = '0.8';
 
     try {
         const tasks = JSON.parse(input);
@@ -11,8 +17,6 @@ async function analyzeTasks() {
         if (!Array.isArray(tasks)) {
             throw new Error("Input must be a list of tasks.");
         }
-
-        resultsContainer.innerHTML = '<p class="placeholder">Analyzing...</p>';
 
         const response = await fetch('http://127.0.0.1:8000/api/tasks/analyze/', {
             method: 'POST',
@@ -31,13 +35,22 @@ async function analyzeTasks() {
 
     } catch (error) {
         console.error(error);
-        resultsContainer.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+        resultsContainer.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon" style="color: var(--danger)">⚠️</div>
+                <p style="color: var(--danger)">${error.message}</p>
+            </div>`;
+    } finally {
+        btn.innerHTML = originalText;
+        btn.style.opacity = '1';
     }
 }
 
 async function getSuggestions() {
     const resultsContainer = document.getElementById('resultsContainer');
-    resultsContainer.innerHTML = '<p class="placeholder">Fetching suggestions...</p>';
+    const btn = document.getElementById('suggestBtn');
+
+    btn.textContent = 'Fetching...';
 
     try {
         const response = await fetch('http://127.0.0.1:8000/api/tasks/suggest/');
@@ -47,21 +60,25 @@ async function getSuggestions() {
 
         const data = await response.json();
 
-        let html = `<h3>${data.suggestion}</h3>`;
-        html += '<div class="suggestions-list">';
-
         if (data.tasks.length === 0) {
-            html += '<p>No tasks found in database.</p>';
+            resultsContainer.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">📭</div>
+                    <p>No tasks found in database.</p>
+                </div>`;
         } else {
             displayResults(data.tasks, data.suggestion);
-            return;
         }
-
-        resultsContainer.innerHTML = html;
 
     } catch (error) {
         console.error(error);
-        resultsContainer.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+        resultsContainer.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon" style="color: var(--danger)">⚠️</div>
+                <p style="color: var(--danger)">${error.message}</p>
+            </div>`;
+    } finally {
+        btn.textContent = 'Quick Wins';
     }
 }
 
@@ -72,6 +89,8 @@ function displayResults(tasks, headerMessage = null) {
     if (headerMessage) {
         const header = document.createElement('h3');
         header.textContent = headerMessage;
+        header.style.marginBottom = '1rem';
+        header.style.color = 'var(--primary-accent)';
         container.appendChild(header);
     }
 
@@ -83,24 +102,38 @@ function displayResults(tasks, headerMessage = null) {
         tasks.sort((a, b) => b.importance - a.importance);
     }
 
-    tasks.forEach(task => {
+    tasks.forEach((task, index) => {
         const card = document.createElement('div');
 
         let priorityClass = 'low';
-        if (task.score >= 80) priorityClass = 'high';
-        else if (task.score >= 40) priorityClass = 'medium';
+        let scoreColor = 'var(--success)';
+
+        if (task.score >= 80) {
+            priorityClass = 'high';
+            scoreColor = 'var(--danger)';
+        } else if (task.score >= 40) {
+            priorityClass = 'medium';
+            scoreColor = 'var(--warning)';
+        }
 
         card.className = `task-card ${priorityClass}`;
+        card.style.animationDelay = `${index * 0.1}s`; // Staggered animation
 
         card.innerHTML = `
             <div class="task-header">
                 <span class="task-title">${task.title}</span>
-                <span class="task-score">Score: ${task.score}</span>
+                <span class="score-badge" style="color: ${scoreColor}">Score: ${task.score}</span>
             </div>
-            <div class="task-details">
-                <span>📅 Due: ${task.due_date}</span>
-                <span>⚡ Effort: ${task.estimated_hours}h</span>
-                <span>★ Importance: ${task.importance}</span>
+            <div class="task-meta">
+                <div class="meta-item">
+                    <span>📅</span> ${task.due_date}
+                </div>
+                <div class="meta-item">
+                    <span>⚡</span> ${task.estimated_hours}h
+                </div>
+                <div class="meta-item">
+                    <span>★</span> ${task.importance}/10
+                </div>
             </div>
         `;
 
