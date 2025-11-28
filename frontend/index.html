@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Task Analyzer</h1>
+            <p>Prioritize your work with intelligence.</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <h2>Input Tasks</h2>
+                <p>Paste your JSON task list below:</p>
+                <textarea id="taskInput" placeholder='[
+    {
+        "title": "Complete Assignment",
+        "due_date": "2023-10-30",
+        "importance": 10,
+        "estimated_hours": 4,
+        "dependencies": []
+    }
+]'></textarea>
+                <div class="controls">
+                    <label for="sortStrategy">Sorting Strategy:</label>
+                    <select id="sortStrategy">
+                        <option value="default">Smart Score (Default)</option>
+                        <option value="date">Due Date</option>
+                        <option value="importance">Importance</option>
+                    </select>
+                    <button id="analyzeBtn">Analyze Tasks</button>
+                    <button id="suggestBtn" class="secondary">Get Suggestions</button>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <h2>Prioritized List</h2>
+                <div id="resultsContainer">
+                    <p class="placeholder">Results will appear here...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
