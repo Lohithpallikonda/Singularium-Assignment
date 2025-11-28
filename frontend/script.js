@@ -1,4 +1,5 @@
 document.getElementById('analyzeBtn').addEventListener('click', analyzeTasks);
+document.getElementById('analyzeBtn').addEventListener('click', analyzeTasks);
 document.getElementById('suggestBtn').addEventListener('click', getSuggestions);
 
 async function analyzeTasks() {
@@ -6,7 +7,7 @@ async function analyzeTasks() {
     const resultsContainer = document.getElementById('resultsContainer');
     const btn = document.getElementById('analyzeBtn');
 
-    // Loading State
+    // Loading state
     const originalText = btn.innerHTML;
     btn.innerHTML = '<span class="btn-text">Analyzing...</span>';
     btn.style.opacity = '0.8';

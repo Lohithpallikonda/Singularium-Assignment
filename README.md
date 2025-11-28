@@ -1,56 +1,43 @@
 # Smart Task Analyzer
 
-A smart to-do list application that prioritizes your tasks based on urgency, importance, and effort.
+A simple Django app that helps prioritize tasks using a weighted scoring algorithm. It balances urgency, importance, and estimated effort to suggest what you should work on next.
 
 ## Features
 
--   **Smart Scoring:** Automatically calculates priority based on due date, importance, and estimated effort.
--   **Task Analysis:** Submit a list of tasks and get them sorted by priority.
--   **Suggestions:** Get the top 3 tasks to focus on right now.
--   **Visual Indicators:** Color-coded priority levels (High, Medium, Low).
+-   **Smart Scoring:** Calculates a priority score based on due dates, importance level (1-10), and effort.
+-   **Quick Wins:** Identifies short tasks that give you momentum.
+-   **Visuals:** Clean, dark-mode UI with animations.
 
-## How It Works
+## Logic Overview
 
-The "Smart Score" algorithm uses the following logic:
+The scoring algorithm (`tasks/scoring.py`) works like this:
 
-1.  **Urgency:**
-    -   Overdue: +100
-    -   Due Today: +75
-    -   Due within 3 days: +50
-    -   Due within 7 days: +25
+1.  **Urgency:** Big points for overdue tasks or things due this week.
+2.  **Importance:** Multiplies the user-defined importance.
+3.  **Effort:** Bonus for quick tasks (< 2 hours), slight penalty for massive ones (> 8 hours).
+4.  **Dependencies:** Small penalty if a task is blocked by others.
 
-2.  **Importance:**
-    -   Score += (Importance * 5)
+## Getting Started
 
-3.  **Effort:**
-    -   < 2 hours: +10 (Quick Win)
-    -   > 8 hours: -5 (Large Task)
-
-4.  **Dependencies:**
-    -   Small penalty for each dependency.
-
-## Setup & Running
-
-1.  **Install Dependencies:**
+1.  **Install requirements:**
     ```bash
     pip install -r requirements.txt
     ```
 
-2.  **Run Migrations:**
+2.  **Run migrations:**
     ```bash
     python manage.py migrate
     ```
 
-3.  **Start the Server:**
+3.  **Run the server:**
     ```bash
     python manage.py runserver
     ```
 
-4.  **Use the App:**
-    -   Open `frontend/index.html` in your browser.
-    -   Paste the JSON task list and click "Analyze".
+4.  **Open the app:**
+    Go to `frontend/index.html` in your browser.
 
-## API Endpoints
+## API
 
--   `POST /api/tasks/analyze/`: Analyze and sort a list of tasks.
--   `GET /api/tasks/suggest/`: Get top 3 tasks from the database.
+-   `POST /api/tasks/analyze/`: Send a JSON list of tasks, get them back sorted.
+-   `GET /api/tasks/suggest/`: Returns the top 3 tasks from the DB.
